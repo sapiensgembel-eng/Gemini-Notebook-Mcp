@@ -3,6 +3,8 @@
 
 > [!NOTE]
 > **Fork note.** Personal fork of [PleasePrompto/notebooklm-mcp](https://github.com/PleasePrompto/notebooklm-mcp), kept running for OpenBot. Only local change so far: Google rebranded NotebookLM as **Gemini Notebook** and now redirects `notebooklm.google.com` to `notebook.google.com`, so `src/auth/auth-manager.ts` accepts both hosts when it detects a finished login.
+>
+> Installing it in OpenBot? See [README-OPENBOT.md](./README-OPENBOT.md) (in Indonesian).
 
 # NotebookLM MCP Server
 
