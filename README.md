@@ -1,6 +1,9 @@
 > [!WARNING]
 > **This project is no longer maintained.** As of September 2026 the repository is archived: no updates, bug fixes or support. The npm package will not receive further releases. It may stop working when the upstream services change. Feel free to fork.
 
+> [!NOTE]
+> **Fork note.** Personal fork of [PleasePrompto/notebooklm-mcp](https://github.com/PleasePrompto/notebooklm-mcp), kept running for OpenBot. Only local change so far: Google rebranded NotebookLM as **Gemini Notebook** and now redirects `notebooklm.google.com` to `notebook.google.com`, so `src/auth/auth-manager.ts` accepts both hosts when it detects a finished login.
+
 # NotebookLM MCP Server
 
 [![npm](https://img.shields.io/npm/v/notebooklm-mcp.svg)](https://www.npmjs.com/package/notebooklm-mcp)

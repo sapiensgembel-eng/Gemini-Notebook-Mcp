@@ -32,6 +32,20 @@ import {
 import type { ProgressCallback } from "../types.js";
 
 /**
+ * NotebookLM reachable hosts.
+ * Google rebranded NotebookLM to "Gemini Notebook" and now redirects
+ * notebooklm.google.com -> notebook.google.com. Accept both.
+ */
+const NOTEBOOK_URL_PREFIXES = [
+  "https://notebooklm.google.com/",
+  "https://notebook.google.com/",
+];
+
+export function isNotebookUrl(url: string): boolean {
+  return NOTEBOOK_URL_PREFIXES.some((prefix) => url.startsWith(prefix));
+}
+
+/**
  * Critical cookie names for Google authentication
  */
 const CRITICAL_COOKIE_NAMES = [
@@ -320,7 +334,7 @@ export class AuthManager {
           }
 
           // ✅ SIMPLE: Check if we're on NotebookLM (any path!)
-          if (currentUrl.startsWith("https://notebooklm.google.com/")) {
+          if (isNotebookUrl(currentUrl)) {
             await sendProgress?.("Login successful! NotebookLM detected!", 9, 10);
             log.success("✅ Login successful! NotebookLM URL detected.");
             log.success(`✅ Current URL: ${currentUrl}`);
@@ -344,7 +358,7 @@ export class AuthManager {
 
       // Timeout reached - final check
       const currentUrl = page.url();
-      if (currentUrl.startsWith("https://notebooklm.google.com/")) {
+      if (isNotebookUrl(currentUrl)) {
         await sendProgress?.("Login successful (detected on timeout check)!", 9, 10);
         log.success("✅ Login successful (detected on timeout check)");
         return true;
@@ -491,7 +505,7 @@ export class AuthManager {
       } else {
         log.error(`  ❌ Stuck on Google accounts page: ${currentUrl.slice(0, 80)}...`);
       }
-    } else if (currentUrl.includes("notebooklm.google.com")) {
+    } else if (currentUrl.includes("notebooklm.google.com") || currentUrl.includes("notebook.google.com")) {
       log.warning("  ⚠️  Reached NotebookLM but couldn't detect successful login");
       log.info("  💡 This might be a timing issue - try again");
     } else {
@@ -519,7 +533,7 @@ export class AuthManager {
         const currentUrl = page.url();
 
         // Simple check: Are we on NotebookLM?
-        if (currentUrl.startsWith("https://notebooklm.google.com/")) {
+        if (isNotebookUrl(currentUrl)) {
           log.success("    ✅ NotebookLM URL detected!");
           // Short wait to ensure page is loaded
           await page.waitForTimeout(2000);
@@ -550,7 +564,7 @@ export class AuthManager {
         const currentUrl = page.url();
 
         // Simple check: Are we on NotebookLM?
-        if (currentUrl.startsWith("https://notebooklm.google.com/")) {
+        if (isNotebookUrl(currentUrl)) {
           log.success("  ✅ NotebookLM URL detected");
           return true;
         }
